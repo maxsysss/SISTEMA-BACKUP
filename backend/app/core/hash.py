@@ -1,8 +1,10 @@
-import bcrypt
+# Depois (correto)
+from passlib.context import CryptContext
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def hash_senha(senha: str) -> str:
-    salt = bcrypt.gensalt()
-    return bcrypt.hashpw(senha.encode('utf-8'), salt).decode('utf-8')
+    return pwd_context.hash(senha)
 
 def verificar_senha(senha_plana: str, senha_hash: str) -> bool:
-    return bcrypt.checkpw(senha_plana.encode('utf-8'), senha_hash.encode('utf-8'))
+    return pwd_context.verify(senha_plana, senha_hash)
