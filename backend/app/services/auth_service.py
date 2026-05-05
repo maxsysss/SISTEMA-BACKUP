@@ -8,21 +8,15 @@ class AuthService:
         self.db = db
     
     def authenticate_user(self, email: str, senha: str):
-        print(f"[DEBUG] Buscando usuário: {email}")
         usuario = self.db.query(Usuario).filter(Usuario.email == email).first()
         
         if not usuario:
-            print(f"[DEBUG] Usuário NÃO encontrado: {email}")
             return None
         
-        print(f"[DEBUG] Usuário encontrado: {usuario.nome}")
-        print(f"[DEBUG] Hash no banco: {usuario.senha_hash}")
-        print(f"[DEBUG] Senha fornecida: {senha}")
+        if not verificar_senha(senha, usuario.senha_hash):
+            return None
         
-        resultado = verificar_senha(senha, usuario.senha_hash)
-        print(f"[DEBUG] Resultado bcrypt: {resultado}")
-        
-        if not resultado:
+        if usuario.status.value != "Ativo":
             return None
         
         return usuario
@@ -38,5 +32,5 @@ class AuthService:
         return {
             "access_token": access_token,
             "nome_usuario": usuario.nome,
-            "perfil": usuario.perfil
+            "perfil": usuario.perfil.value
         }
