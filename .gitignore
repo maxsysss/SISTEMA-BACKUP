@@ -55,3 +55,9 @@ logs/
 # OS
 .DS_Store
 desktop.ini
+
+# Testes locais
+frontend/src/components/__tests__/
+
+# Páginas de preview/demo (não vão para o projeto final)
+frontend/src/__preview__/

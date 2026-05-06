@@ -1,6 +1,6 @@
-import { useContext } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { AuthContext } from '../context/AuthContext'
+import { useAuth } from '../context/AuthContext'
+import LogoutButton from './LogoutButton'
 
 const menuItems = [
   {
@@ -90,7 +90,12 @@ const menuItems = [
 export default function Layout({ children }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const { user } = useContext(AuthContext)
+  const { user, logout } = useAuth()
+
+  async function handleLogout() {
+    await logout()
+    navigate('/login')
+  }
 
   return (
     <div style={s.container}>
@@ -130,10 +135,12 @@ export default function Layout({ children }) {
         {/* Linha divisória */}
         <div style={s.divisoria} />
 
-        {/* Perfil */}
+        {/* Perfil + Logout */}
         <div style={s.rodape}>
           <p style={s.userName}>{user?.nome || 'Usuário'}</p>
           <p style={s.userRole}>{user?.perfil || 'Técnico'}</p>
+          <div style={{ ...s.divisoria, margin: '12px 0 8px' }} />
+          <LogoutButton onLogout={handleLogout} />
         </div>
 
       </aside>

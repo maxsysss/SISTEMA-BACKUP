@@ -1,0 +1,193 @@
+/*
+ * SIGIT — LogoutButton.module.css
+ * Branch: feat-logout-fernanda
+ *
+ * CSS Modules: todas as classes são escopadas automaticamente pelo bundler.
+ * Nenhuma regra vaza para fora deste componente.
+ *
+ * Fonte Poppins deve estar carregada globalmente (Google Fonts) —
+ * este arquivo não a importa para não duplicar a requisição.
+ */
+
+/* ── Botão Principal ──────────────────────────────────────────────────── */
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  /* Spec: sem fundo, sem borda */
+  background: transparent;
+  border: none;
+  outline: none;
+
+  /* Spec: Poppins Medium 14px, cor #f8fafc */
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #f8fafc;
+
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+
+  /* Spec: hover suave com fundo #1e293b */
+  transition: background-color 150ms ease;
+}
+
+.logoutBtn:hover:not(:disabled) {
+  background-color: #1e293b;
+}
+
+.logoutBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* Ícone herda a cor do botão automaticamente via currentColor (Lucide) */
+.logoutBtn svg {
+  flex-shrink: 0;
+  color: #f8fafc;
+}
+
+/* ── Spinner ──────────────────────────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(248, 250, 252, 0.3);
+  border-top-color: #f8fafc;
+  border-radius: 50%;
+  animation: sigit-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes sigit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Spinner dentro do botão de confirmação do modal */
+.spinnerModal {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: sigit-spin 0.7s linear infinite;
+  flex-shrink: 0;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.btnConfirm:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.btnCancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btnConfirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Overlay (Modal) ──────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(2, 6, 23, 0.5); /* #020617 a 50% */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  /* Fade-in suave ao montar */
+  animation: sigit-fade-in 120ms ease;
+}
+
+@keyframes sigit-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Card do Modal ────────────────────────────────────────────────────── */
+.modal {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 28px 24px 20px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.18);
+  animation: sigit-slide-up 160ms ease;
+}
+
+@keyframes sigit-slide-up {
+  from { transform: translateY(6px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+.modalText {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #1e293b;
+  margin: 0 0 24px 0;
+  text-align: center;
+}
+
+/* ── Ações do Modal ───────────────────────────────────────────────────── */
+.modalActions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Base compartilhada entre os dois botões do modal */
+.btnCancel,
+.btnConfirm {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 10px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 120ms ease, background-color 120ms ease;
+  border: none;
+  outline: none;
+}
+
+/* Cancelar: fundo transparente, borda cinza, texto escuro */
+.btnCancel {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.btnCancel:hover {
+  background: #f1f5f9;
+}
+
+/* Sair: spec #0f172a, texto branco */
+.btnConfirm {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.btnConfirm:hover {
+  background: #1e293b;
+}
+
+/* Responsividade — Celular */
+@media (max-width: 480px) {
+  .modal {
+    max-width: calc(100vw - 32px);
+    padding: 24px 16px 16px;
+  }
+}
