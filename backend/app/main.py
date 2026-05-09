@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
-from app.api.routes import auth, usuarios
+from app.api.routes import auth, usuarios, clientes
 from app.core.config import settings
 from app.core.dependencies import get_current_user
 from app.core.middleware import middleware_autenticacao
@@ -25,6 +25,12 @@ app.include_router(auth.router, prefix="/api/v1")
 app.include_router(
     usuarios.router,
     prefix="/api/v1", #v[número] versão da implementação
+    dependencies=[Depends(get_current_user)]
+)
+
+app.include_router(
+    clientes.router,
+    prefix="/api/v1",
     dependencies=[Depends(get_current_user)]
 )
 

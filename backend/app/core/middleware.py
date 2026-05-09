@@ -10,6 +10,9 @@ ROTAS_PUBLICAS = [
     "/api/v1/auth/redefinir-senha",
     "/health",
     "/",
+    "/docs",
+    "/openapi.json",
+    "/redoc"    
 ]
 
 async def middleware_autenticacao(request: Request, call_next):
