@@ -4,6 +4,9 @@ from contextlib import asynccontextmanager
 from app.api.routes.auth import router as auth_router
 from app.models.token_blacklist import TokenBlacklist
 from app.models.produtos import Produto  # noqa
+from app.api.routes.password_token import router as password_reset_router
+from app.models.usuarios import Usuario  # noqa
+from app.models.password_reset_token import PasswordResetToken  # noqa
 
 from app.core.config import settings
 from app.db.database import engine, Base
@@ -22,6 +25,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(auth_router, prefix=settings.API_V1_STR)
+app.include_router(password_reset_router, prefix=settings.API_V1_STR)
 
 app.add_middleware(
     CORSMiddleware,
