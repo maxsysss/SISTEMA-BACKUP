@@ -11,6 +11,7 @@ from app.api.routes.auth import router as auth_router
 from app.api.routes.password_token import router as password_reset_router
 from app.api.routes.stock import router as stock_router
 from app.api.routes.service_orders import router as service_orders_router
+from app.api.routes.products import router as products_router
 
 
 # Models (necessários para o create_all reconhecer as tabelas)
@@ -51,6 +52,7 @@ app.include_router(auth_router, prefix=settings.API_V1_STR)
 app.include_router(password_reset_router, prefix=settings.API_V1_STR)
 app.include_router(stock_router, prefix=settings.API_V1_STR)
 app.include_router(service_orders_router, prefix=settings.API_V1_STR)
+app.include_router(products_router, prefix=settings.API_V1_STR)
 
 # Endpoints de health check
 @app.get("/")
