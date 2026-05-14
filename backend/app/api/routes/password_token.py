@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 import secrets
 
 from app.db.database import get_db
-from app.models.usuarios import Usuario
+from app.models.users import Usuario
 from app.models.password_reset_token import PasswordResetToken
 from app.services.email_service import enviar_email_reset_senha
 from app.core.security import hash_senha

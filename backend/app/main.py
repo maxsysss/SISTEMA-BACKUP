@@ -1,32 +1,40 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-from app.api.routes.auth import router as auth_router
-from app.models.token_blacklist import TokenBlacklist
-from app.models.produtos import Produto  # noqa
-from app.api.routes.password_token import router as password_reset_router
-from app.models.usuarios import Usuario  # noqa
-from app.models.password_reset_token import PasswordResetToken  # noqa
 
+# Core
 from app.core.config import settings
 from app.db.database import engine, Base
+
+# Routers
+from app.api.routes.auth import router as auth_router
+from app.api.routes.password_token import router as password_reset_router
+from app.api.routes.stock import router as stock_router
+
+# Models (necessários para o create_all reconhecer as tabelas)
+from app.models.token_blacklist import TokenBlacklist  # noqa
+from app.models.products import Produto  # noqa
+from app.models.users import Usuario
+from app.models.password_reset_token import PasswordResetToken  # noqa
+from app.models.stock_movement import StockMovement  # noqa
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    """Cria as tabelas no banco quando a aplicação inicia."""
     Base.metadata.create_all(bind=engine)
     yield
 
 
+# Inicialização da aplicação
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     lifespan=lifespan,
 )
-app.include_router(auth_router, prefix=settings.API_V1_STR)
-app.include_router(password_reset_router, prefix=settings.API_V1_STR)
 
+# Middleware CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.ALLOWED_ORIGINS,
@@ -35,10 +43,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Registro de routers
+app.include_router(auth_router, prefix=settings.API_V1_STR)
+app.include_router(password_reset_router, prefix=settings.API_V1_STR)
+app.include_router(stock_router, prefix=settings.API_V1_STR)
 
+
+# Endpoints de health check
 @app.get("/")
 def root():
-    return {"message": f"{settings.PROJECT_NAME} está rodando", "version": settings.VERSION}
+    return {
+        "message": f"{settings.PROJECT_NAME} está rodando",
+        "version": settings.VERSION,
+    }
 
 
 @app.get("/health")
