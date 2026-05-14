@@ -15,7 +15,8 @@
       "Bash(git filter-branch -f --env-filter ' *)",
       "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\ResTIC55\\\\Desktop\\\\SISTEMA-clone\" -Force)",
       "Bash(Select-Object Mode, Name)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Bash(py -0)"
     ]
   }
 }
