@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.db.database import get_db
 from app.services.usuario_service import atualizar_usuario
 
-router = APIRouter(prefix="/usuarios", tags=["Usuários"])
+router = APIRouter(prefix="/usuario", tags=["Usuário"])
 """ 
 #SUBSTITUÍDO pela nova rota - NR1
 
