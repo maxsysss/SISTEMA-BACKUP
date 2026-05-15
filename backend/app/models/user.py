@@ -1,17 +1,17 @@
 from sqlalchemy import Column, Integer, String, TIMESTAMP, func, Enum
-from app.db.database import Base
+from app.db.database import base
 import enum
 
-class PerfilUsuario(enum.Enum):
+class UserProfile(enum.Enum):
     ADMIN = "Admin"
-    TECNICO = "Técnico"
+    TECHNICIAN = "Técnico"
 
-class StatusUsuario(enum.Enum):
-    ATIVO = "Ativo"
-    INATIVO = "Inativo"
-    BLOQUEADO = "Bloqueado"
+class UserStatus(enum.Enum):
+    ACTIVE = "Ativo"
+    INACTIVE = "Inativo"
+    BLOCKED = "Bloqueado"
 
-class Usuario(Base):
+class User(base):
     __tablename__ = "usuarios"
     
     id_usuario = Column(Integer, primary_key=True, index=True)
@@ -20,14 +20,14 @@ class Usuario(Base):
     senha_hash = Column(String(255), nullable=False)
     
     perfil = Column(
-        Enum(PerfilUsuario, name="enum_perfil_usuario",
-             values_callable=lambda x: [e.value for e in x]),  # ← aqui
+        Enum(UserProfile, name="enum_perfil_usuario",
+             values_callable=lambda x: [e.value for e in x]),
         nullable=False
     )
     status = Column(
-        Enum(StatusUsuario, name="enum_status_usuario",
-             values_callable=lambda x: [e.value for e in x]),  # ← e aqui
-        default=StatusUsuario.ATIVO
+        Enum(UserStatus, name="enum_status_usuario",
+             values_callable=lambda x: [e.value for e in x]),
+        default=UserStatus.ACTIVE
     )
     
     token_recuperacao = Column(String(255), nullable=True)

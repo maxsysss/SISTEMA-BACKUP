@@ -3,11 +3,10 @@ from fastapi.responses import JSONResponse
 from jose import jwt, JWTError
 from app.core.config import settings
 
-# Rotas que não exigem token
-ROTAS_PUBLICAS = [
+PUBLIC_ROUTES = [
     "/api/v1/auth/login",
-    "/api/v1/auth/recuperar-senha",
-    "/api/v1/auth/redefinir-senha",
+    "/api/v1/auth/recover-password",
+    "/api/v1/auth/reset-password",
     "/health",
     "/",
     "/docs",
@@ -15,13 +14,13 @@ ROTAS_PUBLICAS = [
     "/redoc"    
 ]
 
-async def middleware_autenticacao(request: Request, call_next):
-    if request.url.path in ROTAS_PUBLICAS:
+async def authentication_middleware(request: Request, call_next):
+    if request.url.path in PUBLIC_ROUTES:
         return await call_next(request)
 
     token = request.headers.get("Authorization", "")
     if not token.startswith("Bearer "):
-        return JSONResponse(status_code=401, content={"detail": "Token não fornecido"})
+        return JSONResponse(status_code=401, content={"detail": "Token not provided"})
 
     try:
         jwt.decode(
@@ -30,6 +29,6 @@ async def middleware_autenticacao(request: Request, call_next):
             algorithms=[settings.ALGORITHM]
         )
     except JWTError:
-        return JSONResponse(status_code=401, content={"detail": "Token inválido ou expirado"})
+        return JSONResponse(status_code=401, content={"detail": "Invalid or expired token"})
 
     return await call_next(request)

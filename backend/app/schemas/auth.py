@@ -2,7 +2,7 @@ from pydantic import BaseModel, EmailStr
 
 class LoginRequest(BaseModel):
     email: EmailStr
-    senha: str
+    password: str
 
 class LoginResponse(BaseModel):
     access_token: str
@@ -10,9 +10,9 @@ class LoginResponse(BaseModel):
     nome_usuario: str
     perfil: str
 
-class RecuperarSenhaRequest(BaseModel):
+class PasswordRecoveryRequest(BaseModel):
     email: EmailStr
 
-class RedefinirSenhaRequest(BaseModel):
+class PasswordResetRequest(BaseModel):
     token: str
-    senha: str
+    password: str

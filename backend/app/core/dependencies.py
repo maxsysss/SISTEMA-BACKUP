@@ -3,7 +3,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import jwt, JWTError
 from sqlalchemy.orm import Session
 from app.db.database import get_db
-from app.models.usuario import Usuario
+from app.models.user import User
 from app.core.config import settings
 
 security = HTTPBearer()
@@ -18,12 +18,12 @@ def get_current_user(
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
         user_id = payload.get("sub")
         if user_id is None:
-            raise HTTPException(status_code=401, detail="Token inválido")
+            raise HTTPException(status_code=401, detail="Invalid token")
     except JWTError:
-        raise HTTPException(status_code=401, detail="Token inválido ou expirado")
+        raise HTTPException(status_code=401, detail="Invalid or expired token")
     
-    usuario = db.query(Usuario).filter(Usuario.id_usuario == int(user_id)).first()
-    if usuario is None:
-        raise HTTPException(status_code=401, detail="Usuário não encontrado")
+    user = db.query(User).filter(User.id_usuario == int(user_id)).first()
+    if user is None:
+        raise HTTPException(status_code=401, detail="User not found")
     
-    return usuario
+    return user

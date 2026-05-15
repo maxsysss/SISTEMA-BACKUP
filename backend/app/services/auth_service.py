@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
-from app.models.usuario import Usuario
+from app.models.user import User
 from app.core.security import create_access_token
-from app.core.hash import verificar_senha, hash_senha
+from app.core.hash import verify_password, hash_password
 import secrets
 from datetime import datetime, timedelta
 
@@ -9,66 +9,62 @@ class AuthService:
     def __init__(self, db: Session):
         self.db = db
 
-    def authenticate_user(self, email: str, senha: str):
-        usuario = self.db.query(Usuario).filter(Usuario.email == email).first()
+    def authenticate_user(self, email: str, password: str):
+        user = self.db.query(User).filter(User.email == email).first()
 
-        if not usuario:
+        if not user:
             return None
 
-        if not verificar_senha(senha, usuario.senha_hash):
+        if not verify_password(password, user.senha_hash):
             return None
 
-        if usuario.status.value != "Ativo":
+        if user.status.value != "Ativo":
             return None
 
-        return usuario
+        return user
 
-    def login(self, email: str, senha: str):
-        usuario = self.authenticate_user(email, senha)
+    def login(self, email: str, password: str):
+        user = self.authenticate_user(email, password)
 
-        if not usuario:
+        if not user:
             return None
 
-        access_token = create_access_token(data={"sub": str(usuario.id_usuario)})
+        access_token = create_access_token(data={"sub": str(user.id_usuario)})
 
         return {
             "access_token": access_token,
-            "nome_usuario": usuario.nome,
-            "perfil": usuario.perfil.value,
+            "nome_usuario": user.nome,
+            "perfil": user.perfil.value,
         }
 
-    def recuperar_senha(self, email: str) -> bool:
-        """Gera token de recuperação e salva no banco. Retorna True sempre (segurança)."""
-        usuario = self.db.query(Usuario).filter(Usuario.email == email).first()
-        if not usuario:
-            return True  # não revela se o e-mail existe
+    def recover_password(self, email: str) -> bool:
+        user = self.db.query(User).filter(User.email == email).first()
+        if not user:
+            return True
 
         token = secrets.token_urlsafe(32)
-        expiracao = datetime.utcnow() + timedelta(hours=2)
+        expiration = datetime.utcnow() + timedelta(hours=2)
 
-        usuario.token_recuperacao = token
-        usuario.data_expiracao_token = expiracao
+        user.token_recuperacao = token
+        user.data_expiracao_token = expiration
         self.db.commit()
 
-        # TODO produção: enviar e-mail com link contendo o token
-        # Link esperado: http://localhost:5173/redefinir-senha?token=<token>
-        print(f"[RECUPERAÇÃO] Token para {email}: {token}")
+        print(f"[RECOVERY] Token for {email}: {token}")
         return True
 
-    def redefinir_senha(self, token: str, nova_senha: str) -> bool:
-        """Valida o token e redefine a senha do usuário."""
-        usuario = self.db.query(Usuario).filter(
-            Usuario.token_recuperacao == token
+    def reset_password(self, token: str, new_password: str) -> bool:
+        user = self.db.query(User).filter(
+            User.token_recuperacao == token
         ).first()
 
-        if not usuario:
+        if not user:
             return False
 
-        if usuario.data_expiracao_token is None or usuario.data_expiracao_token < datetime.utcnow():
+        if user.data_expiracao_token is None or user.data_expiracao_token < datetime.utcnow():
             return False
 
-        usuario.senha_hash = hash_senha(nova_senha)
-        usuario.token_recuperacao = None
-        usuario.data_expiracao_token = None
+        user.senha_hash = hash_password(new_password)
+        user.token_recuperacao = None
+        user.data_expiracao_token = None
         self.db.commit()
         return True

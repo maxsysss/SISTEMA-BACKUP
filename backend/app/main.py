@@ -1,14 +1,14 @@
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
-from app.api.routes import auth, usuarios, clientes
+from app.api.routes import auth, users, clients
 from app.core.config import settings
 from app.core.dependencies import get_current_user
-from app.core.middleware import middleware_autenticacao
+from app.core.middleware import authentication_middleware
 
-app = FastAPI(title="Assistência Técnica API", version="1.0.0")
+app = FastAPI(title="Technical Support API", version="1.0.0")
 
-app.add_middleware(BaseHTTPMiddleware, dispatch=middleware_autenticacao)
+app.add_middleware(BaseHTTPMiddleware, dispatch=authentication_middleware)
 
 app.add_middleware(
     CORSMiddleware,
@@ -18,25 +18,25 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Rotas públicas
+# Public routes
 app.include_router(auth.router, prefix="/api/v1")
 
-# Rotas privadas
+# Private routes
 app.include_router(
-    usuarios.router,
-    prefix="/api/v1", #v[número] versão da implementação
+    users.router,
+    prefix="/api/v1",  # v[number] API version
     dependencies=[Depends(get_current_user)]
 )
 
 app.include_router(
-    clientes.router,
+    clients.router,
     prefix="/api/v1",
     dependencies=[Depends(get_current_user)]
 )
 
 @app.get("/")
 async def root():
-    return {"message": "API Assistência Técnica"}
+    return {"message": "Technical Support API"}
 
 @app.get("/health")
 async def health_check():

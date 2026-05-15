@@ -1,4 +1,4 @@
-from app.models.usuario import Usuario
-from app.models.cliente import Cliente
+from app.models.user import User
+from app.models.client import Client
 
-__all__ = ["Usuario"]
+__all__ = ["User"]

@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 from datetime import datetime
 
-class UsuarioResponse(BaseModel):
+class UserResponse(BaseModel):
     id_usuario: int
     nome: str
     email: str
@@ -12,6 +12,6 @@ class UsuarioResponse(BaseModel):
     class Config:
         from_attributes = True
         
-class UsuarioUpdate(BaseModel):
+class UserUpdate(BaseModel):
     nome: str | None = None
-    email: str | None = None        
+    email: str | None = None

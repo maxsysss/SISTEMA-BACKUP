@@ -1,10 +1,9 @@
-# Depois (correto)
 from passlib.context import CryptContext
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-def hash_senha(senha: str) -> str:
-    return pwd_context.hash(senha)
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
 
-def verificar_senha(senha_plana: str, senha_hash: str) -> bool:
-    return pwd_context.verify(senha_plana, senha_hash)
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return pwd_context.verify(plain_password, hashed_password)
